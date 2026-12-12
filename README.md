@@ -12,7 +12,7 @@ Local sessions need no AccessLint account, tunnel, or Xcode installation.
 brew install openai/tools/softnet openai/tools/tart accesslint/tap/voiceover-vm
 ```
 
-If you have the 0.1.0 host CLI, run `brew update` and `brew upgrade accesslint/tap/voiceover-vm` first. Setup creates a reusable template, installs the signed worker in the guest, and enables Safari WebDriver.
+Use host CLI 0.3.0 or later and guest worker 0.2.0 or later to choose a URL per session. If you already have a template, [upgrade it first](#upgrade-an-existing-local-template). Setup creates a reusable template, installs the signed worker in the guest, and enables Safari WebDriver.
 
 ```sh
 voiceover-vm setup
@@ -31,7 +31,7 @@ Keep the template free of personal data, sign-ins, and enrollment credentials. E
 Check the host CLI version with `brew list --versions voiceover-vm`.
 
 - **0.2.0** requires a page before the first check. Run `voiceover-vm configure 'https://example.com/'` on the host. To change pages later, repeat the command with the new URL and reconnect your client.
-- **0.3.0 or later** lets you choose a page in each session. Skip `configure`. This requires guest worker 0.2.0 or later. If you upgraded an existing template, [update the worker and refresh the clone](https://github.com/AccessLint/screenreaders/blob/main/packages/voiceover-mcp/MAINTENANCE.md#manage-a-local-vm).
+- **0.3.0 or later** lets you choose a page in each session. Skip `configure`. This requires guest worker 0.2.0 or later. For an older worker, [update the template and refresh the clone](#upgrade-an-existing-local-template).
 
 ```sh
 voiceover-vm doctor
@@ -61,7 +61,21 @@ Start a new chat. Choose an HTTP or HTTPS page that Safari can reach from inside
 
 > Open https://example.com/ with VoiceOver. Read the current item, move forward once, and report what VoiceOver says at each step. Close the session and confirm cleanup.
 
-The plugin starts or reuses the working VM automatically. After cleanup, run `voiceover-vm stop`. With CLI 0.3.0 or later, you can open a different page on the same connection after cleanup.
+The plugin runs `voiceover-vm mcp` to start or reuse the working VM over stdio. After cleanup, run `voiceover-vm stop`. With CLI 0.3.0 or later, you can open a different page on the same connection after cleanup.
+
+### Upgrade an existing local template
+
+Host CLI 0.3.0 ignores previously saved URLs. Any local client can request pages on networks reachable from the guest. Use the [direct stdio configuration](https://github.com/AccessLint/screenreaders/blob/main/packages/voiceover-mcp/MAINTENANCE.md#configure-a-named-local-guest) with `--test-url` to restrict a client to one exact page.
+
+Close active sessions and wait for verified cleanup. Update the host CLI and template, then refresh the working clone. Reset saves the previous clone as a backup.
+
+```sh
+brew update
+brew upgrade accesslint/tap/voiceover-vm
+voiceover-vm update
+voiceover-vm reset
+voiceover-vm doctor
+```
 
 ## Hosted MCP
 
