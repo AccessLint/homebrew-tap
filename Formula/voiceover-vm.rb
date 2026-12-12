@@ -1,19 +1,23 @@
 class VoiceoverVm < Formula
   desc "Provision a Tart VM for AccessLint VoiceOver"
   homepage "https://github.com/AccessLint/screenreaders"
-  url "https://github.com/AccessLint/screenreaders/releases/download/voiceover-mcp-v0.1.0/voiceover-mcp-0.1.0-darwin-arm64.tgz"
-  version "0.1.0"
-  sha256 "1a2478480d8a9a2951f1d8745fa8750ca0c389d9b32f3ebdf20049b9d38d47a6"
+  url "https://github.com/AccessLint/screenreaders/archive/90270646b765bf6522af4879d06cbb8fe69fa632.tar.gz"
+  version "0.2.0"
+  sha256 "c241100b8db9b014b554d949e3113e7f2420e9ed78470354086d5ed993f263fd"
   license "MIT"
 
   depends_on arch: :arm64
   depends_on "openai/tools/tart"
 
   def install
-    bin.install "deploy/provision-tart.sh" => "voiceover-vm"
+    deploy = buildpath/"deploy"
+    deploy = buildpath/"packages/voiceover-mcp/deploy" unless deploy.directory?
+    libexec.install deploy/"provision-tart.sh" => "voiceover-vm"
+    libexec.install deploy/"install-archive.sh"
+    bin.write_exec_script libexec/"voiceover-vm"
   end
 
   test do
-    system "/bin/bash", "-n", bin/"voiceover-vm"
+    assert_match "voiceover-vm setup", shell_output("#{bin}/voiceover-vm --help")
   end
 end
