@@ -1,9 +1,9 @@
 class VoiceoverVm < Formula
   desc "Provision a Tart VM for AccessLint VoiceOver"
   homepage "https://github.com/AccessLint/screenreaders"
-  url "https://github.com/AccessLint/screenreaders/archive/97dc81b9d637609c0cb0f26e678ccea71903f7db.tar.gz"
-  version "0.3.0"
-  sha256 "383f524fefea6eb86fb25675e11ca33e51f6b93108537ff29422526a80a956c7"
+  url "https://github.com/AccessLint/screenreaders/archive/bebea0edd507f2e25267595e9380b31d5bb4bf36.tar.gz"
+  version "0.4.0"
+  sha256 "d76965c2d929a58577bd22d42e94ae2ab4c01909fc83848b530b5f33817b03d0"
   license "MIT"
 
   depends_on arch: :arm64
@@ -18,6 +18,9 @@ class VoiceoverVm < Formula
   end
 
   test do
-    assert_match "voiceover-vm setup", shell_output("#{bin}/voiceover-vm --help")
+    help = shell_output("#{bin}/voiceover-vm --help")
+    assert_match "voiceover-vm setup", help
+    assert_match "voiceover-vm forward PORT", help
+    assert_match "Usage: voiceover-vm forward", shell_output("#{bin}/voiceover-vm forward 0 2>&1", 1)
   end
 end
