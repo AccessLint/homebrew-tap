@@ -12,7 +12,7 @@ Local sessions need no AccessLint account, tunnel, or Xcode installation.
 brew install openai/tools/softnet openai/tools/tart accesslint/tap/voiceover-vm
 ```
 
-Use host CLI 0.3.0 or later and guest worker 0.2.0 or later to choose a URL per session. If you already have a template, [upgrade it first](#upgrade-an-existing-local-template). Setup creates a reusable template, installs the signed worker in the guest, and enables Safari WebDriver.
+Run setup in an interactive terminal. It creates a reusable template, installs the signed worker in the guest and enables Safari WebDriver. Host CLI 0.5.0 also starts VoiceOver and checks for a successful read before saving the template.
 
 ```sh
 voiceover-vm setup
@@ -20,9 +20,13 @@ voiceover-vm setup
 
 ### Guest permissions
 
-1. Turn on VoiceOver in the VM. In **VoiceOver Utility → General**, enable **Allow VoiceOver to be controlled with AppleScript**.
-2. Allow **AccessLint VoiceOver Observer** to control VoiceOver and grant it **Accessibility** access (**Device Control and Data Access** on macOS 27.2).
-3. Press Return in the host terminal if prompted. Setup checks the permissions and shuts down the template.
+Complete any missing approvals in the VM. For a direct hosted install or a host CLI older than 0.5.0, turn on VoiceOver manually first.
+
+1. Allow **AccessLint VoiceOver Observer** to control VoiceOver when macOS asks.
+2. In **System Settings → Privacy & Security**, grant the observer **Accessibility** access (**Device Control and Data Access** on macOS 27.2).
+3. In **VoiceOver Utility → General**, enable **Allow VoiceOver to be controlled with AppleScript**. Setup opens the utility if the observer has permission but cannot read VoiceOver.
+
+Setup rechecks automatically and shuts down the template once the read succeeds. If setup times out, run `voiceover-vm setup` again to resume. Older versions may ask you to press Return.
 
 Keep the template free of personal data, sign-ins, and enrollment credentials. Each working VM copies the guest account.
 
@@ -77,9 +81,11 @@ If you already have host CLI 0.3.0 and guest worker 0.2.0, run `brew update` and
 
 ### Upgrade an existing local template
 
+For the new setup flow, run `brew update` and `brew upgrade accesslint/tap/voiceover-vm`. If setup was interrupted, rerun `voiceover-vm setup`. You can keep a working template and clone with guest worker 0.2.0.
+
 Host CLI 0.3.0 ignores previously saved URLs. Any local client can request pages on networks reachable from the guest. Use the [direct stdio configuration](https://github.com/AccessLint/screenreaders/blob/main/packages/voiceover-mcp/MAINTENANCE.md#configure-a-named-local-guest) with `--test-url` to restrict a client to one exact page.
 
-Close active sessions and wait for verified cleanup. Update the host CLI and template, then refresh the working clone. Reset saves the previous clone as a backup.
+To upgrade an older guest worker, close active sessions and wait for verified cleanup. Update the host CLI and template, then refresh the working clone. Reset saves the previous clone as a backup.
 
 ```sh
 brew update
