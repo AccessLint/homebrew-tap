@@ -32,8 +32,12 @@ The setup skill installs missing packages, prepares a reusable template and chec
 
 ### Install Tart and the host CLI
 
+Add the OpenAI tap first so Homebrew can find Tart and Softnet. The full formula names [limit trust to the packages you install](https://docs.brew.sh/Tap-Trust#installing-from-a-tap). Warnings about unrelated taps require no action for this setup.
+
 ```sh
-brew install openai/tools/softnet openai/tools/tart accesslint/tap/voiceover-vm
+brew tap openai/tools
+brew install openai/tools/softnet openai/tools/tart
+brew install accesslint/tap/voiceover-vm
 ```
 
 Run `voiceover-vm` 0.5.0 or later in an interactive terminal. Setup creates a reusable template, installs the signed worker in the guest, enables Safari WebDriver and starts VoiceOver.
