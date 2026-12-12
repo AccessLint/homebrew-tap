@@ -35,7 +35,7 @@ Install [VoiceOver in Tart](https://github.com/AccessLint/skills/tree/main/plugi
 
 Use `voiceover-vm start` to start the working VM in advance and `voiceover-vm stop` after closing the session. Run `voiceover-vm update` to update the template worker. Run `voiceover-vm reset` to save the previous clone under a timestamped name and create a new one.
 
-For manually managed guests, `voiceover-vm --local voiceover-local` still installs the worker. See the [client configuration](https://github.com/AccessLint/screenreaders/blob/main/packages/voiceover-mcp/README.md#use-a-local-tart-vm-from-codex-or-claude-code) for the direct Tart command.
+For manually managed guests, `voiceover-vm --local voiceover-local` still installs the worker. See the [client configuration](https://github.com/AccessLint/screenreaders/blob/main/packages/voiceover-mcp/MAINTENANCE.md#configure-a-named-local-guest) for the direct Tart command.
 
 ## Guest permissions
 
