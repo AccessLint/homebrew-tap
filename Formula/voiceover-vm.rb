@@ -1,9 +1,9 @@
 class VoiceoverVm < Formula
   desc "Provision a Tart VM for AccessLint VoiceOver"
   homepage "https://github.com/AccessLint/screenreaders"
-  url "https://github.com/AccessLint/screenreaders/archive/268eff6c49fd3d0d0839739b9831fd7e9cd93000.tar.gz"
-  version "0.5.0"
-  sha256 "f32b3fc78107e1ca5ee9d21a0b5b530b8ee99f81df50577ca27466b8080f986a"
+  url "https://github.com/AccessLint/screenreaders/archive/97eeaf07149c3930a2f3c1b5fed64a18aa92531a.tar.gz"
+  version "0.5.1"
+  sha256 "8c8fde8702570d88c9c3ad25f3757635b8759c82bafa038876f50533d5bb1c8b"
   license "MIT"
 
   depends_on arch: :arm64
