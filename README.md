@@ -12,7 +12,7 @@ Local sessions need no AccessLint account, tunnel, or Xcode installation.
 brew install openai/tools/softnet openai/tools/tart accesslint/tap/voiceover-vm
 ```
 
-If you have the 0.1.0 host CLI, run `brew update` and `brew upgrade accesslint/tap/voiceover-vm` first. The 0.2.0 CLI creates a reusable template, installs the signed 0.1.0 worker in the guest, and enables Safari WebDriver.
+If you have the 0.1.0 host CLI, run `brew update` and `brew upgrade accesslint/tap/voiceover-vm` first. Setup creates a reusable template, installs the signed worker in the guest, and enables Safari WebDriver.
 
 ```sh
 voiceover-vm setup
@@ -26,14 +26,18 @@ voiceover-vm setup
 
 Keep the template free of personal data, sign-ins, and enrollment credentials. Each working VM copies the guest account.
 
-### Choose a page
+### Check the working VM
+
+Check the host CLI version with `brew list --versions voiceover-vm`.
+
+- **0.2.0** requires a page before the first check. Run `voiceover-vm configure 'https://example.com/'` on the host. To change pages later, repeat the command with the new URL and reconnect your client.
+- **0.3.0 or later** lets you choose a page in each session. Skip `configure`. This requires guest worker 0.2.0 or later. If you upgraded an existing template, [update the worker and refresh the clone](https://github.com/AccessLint/screenreaders/blob/main/packages/voiceover-mcp/MAINTENANCE.md#manage-a-local-vm).
 
 ```sh
-voiceover-vm configure 'https://example.com/'
 voiceover-vm doctor
 ```
 
-Choose an exact URL that Safari can reach from inside the VM. The guest's `localhost` refers to the VM itself. The first `doctor` starts a working clone and checks the URL format and observer permissions. If macOS prompts again, grant access in the clone and rerun `voiceover-vm doctor`.
+The first check starts a working clone of the approved template. It verifies the worker and observer permissions without opening Safari. If macOS prompts again, grant access in the clone and rerun `voiceover-vm doctor`.
 
 ### Connect your client
 
@@ -53,11 +57,11 @@ claude plugin marketplace add AccessLint/skills
 claude plugin install voiceover-tart@accesslint
 ```
 
-Start a new chat and use the exact URL you configured.
+Start a new chat. Choose an HTTP or HTTPS page that Safari can reach from inside the VM. Keep credentials out of URLs. For a development server on your Mac, use a host address the guest can reach. Inside the VM, `localhost` points to the guest. On host CLI 0.2.0, use the exact URL you configured.
 
 > Open https://example.com/ with VoiceOver. Read the current item, move forward once, and report what VoiceOver says at each step. Close the session and confirm cleanup.
 
-The plugin starts or reuses the working VM automatically. After cleanup, run `voiceover-vm stop`. To change pages, run `voiceover-vm configure URL` and reconnect the plugin.
+The plugin starts or reuses the working VM automatically. After cleanup, run `voiceover-vm stop`. With CLI 0.3.0 or later, you can open a different page on the same connection after cleanup.
 
 ## Hosted MCP
 
