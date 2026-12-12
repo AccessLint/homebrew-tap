@@ -12,13 +12,15 @@ Local sessions need no AccessLint account, tunnel, or Xcode installation.
 brew install openai/tools/softnet openai/tools/tart accesslint/tap/voiceover-vm
 ```
 
-Run setup in an interactive terminal. It creates a reusable template, installs the signed worker in the guest and enables Safari WebDriver. Host CLI 0.5.0 also starts VoiceOver and checks for a successful read before saving the template.
+Run setup in an interactive terminal. It creates a reusable template, installs the signed worker in the guest and enables Safari WebDriver. Host CLI 0.5.0 and later also start VoiceOver and check for a successful read before saving the template.
 
 ```sh
 voiceover-vm setup
 ```
 
 ### Guest permissions
+
+**If the VM asks for a password**, enter `admin` unless you changed the VM password. The [default username](https://tart.run/quick-start/#ssh-access) is also `admin`. Never enter your Mac’s login password in the VM. Host CLI 0.5.1 and later show this reminder during interactive setup.
 
 Complete any missing approvals in the VM. For a direct hosted install or a host CLI older than 0.5.0, turn on VoiceOver manually first.
 
