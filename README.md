@@ -8,25 +8,25 @@ Local sessions need no AccessLint account, tunnel, or Xcode installation.
 
 ### Connect your client
 
-Install [Screen Reader Lab](https://github.com/AccessLint/skills/tree/main/plugins/screen-reader-lab) from the AccessLint marketplace. If you already added the marketplace, refresh it before installing.
+Install [VoiceOver Lab](https://github.com/AccessLint/skills/tree/main/plugins/voiceover-lab) from the AccessLint marketplace. If you already added the marketplace, refresh it before installing.
 
 **Codex**
 
 ```sh
 codex plugin marketplace add AccessLint/skills
-codex plugin add screen-reader-lab@accesslint
+codex plugin add voiceover-lab@accesslint
 ```
 
 **Claude Code**
 
 ```sh
 claude plugin marketplace add AccessLint/skills
-claude plugin install screen-reader-lab@accesslint
+claude plugin install voiceover-lab@accesslint
 ```
 
 Choose setup after installation or ask the agent in a local chat.
 
-> Set up Screen Reader Lab on this Mac and verify VoiceOver in Safari.
+> Set up VoiceOver Lab on this Mac and verify VoiceOver in Safari.
 
 The setup skill installs missing packages, prepares a reusable template and checks the working VM. [Approve permissions in the guest](#guest-permissions) when prompted. Then [test a page](#test-a-page). To prepare the VM manually, follow the steps below.
 
@@ -66,7 +66,7 @@ The first check starts a working clone of the approved template. It verifies the
 
 ### Test a page
 
-Reconnect Screen Reader Lab or start a new local chat. Choose an HTTP or HTTPS page that Safari can reach from inside the VM. Keep credentials out of URLs. For a development server on your Mac, [forward its port](#test-a-development-server-on-your-mac).
+Reconnect VoiceOver Lab or start a new local chat. Choose an HTTP or HTTPS page that Safari can reach from inside the VM. Keep credentials out of URLs. For a development server on your Mac, [forward its port](#test-a-development-server-on-your-mac).
 
 > Open https://example.com/ with VoiceOver. Read the current item, move forward once, and report what VoiceOver says at each step. Close the session and confirm cleanup.
 
@@ -80,11 +80,11 @@ Start your app on the Mac and run the following command in a separate terminal. 
 voiceover-vm forward 3000
 ```
 
-The command starts or reuses the local VM. Complete any SSH prompts for the guest’s `admin` account and leave the terminal open. Ask Screen Reader Lab to open `http://127.0.0.1:3000/` with VoiceOver. Press Ctrl-C to stop forwarding and leave the VM running.
+The command starts or reuses the local VM. Complete any SSH prompts for the guest’s `admin` account and leave the terminal open. Ask VoiceOver Lab to open `http://127.0.0.1:3000/` with VoiceOver. Press Ctrl-C to stop forwarding and leave the VM running.
 
 ### Upgrade an existing local template
 
-Screen Reader Lab accepts a URL per session. Any local client can request pages on networks reachable from the guest. Use the [direct stdio configuration](https://github.com/AccessLint/screenreaders/blob/main/packages/voiceover-mcp/MAINTENANCE.md#configure-a-named-local-guest) with `--test-url` to restrict a client to one exact page.
+VoiceOver Lab accepts a URL per session. Any local client can request pages on networks reachable from the guest. Use the [direct stdio configuration](https://github.com/AccessLint/screenreaders/blob/main/packages/voiceover-mcp/MAINTENANCE.md#configure-a-named-local-guest) with `--test-url` to restrict a client to one exact page.
 
 To upgrade an older guest worker, close active sessions and wait for verified cleanup. Update the host CLI and template, then refresh the working clone. Reset saves the previous clone as a backup.
 
