@@ -57,11 +57,23 @@ claude plugin marketplace add AccessLint/skills
 claude plugin install voiceover-tart@accesslint
 ```
 
-Start a new chat. Choose an HTTP or HTTPS page that Safari can reach from inside the VM. Keep credentials out of URLs. For a development server on your Mac, use a host address the guest can reach. Inside the VM, `localhost` points to the guest. On host CLI 0.2.0, use the exact URL you configured.
+Start a new chat. Choose an HTTP or HTTPS page that Safari can reach from inside the VM. Keep credentials out of URLs. For a development server on your Mac, [forward its port](#test-a-development-server-on-your-mac). On host CLI 0.2.0, use the exact URL you configured.
 
 > Open https://example.com/ with VoiceOver. Read the current item, move forward once, and report what VoiceOver says at each step. Close the session and confirm cleanup.
 
 The plugin runs `voiceover-vm mcp` to start or reuse the working VM over stdio. After cleanup, run `voiceover-vm stop`. With CLI 0.3.0 or later, you can open a different page on the same connection after cleanup.
+
+### Test a development server on your Mac
+
+With host CLI 0.4.0 or later, start your app on the Mac and run the following command in a separate terminal. Replace 3000 with your app’s port.
+
+```sh
+voiceover-vm forward 3000
+```
+
+The command starts or reuses the local VM. Complete any SSH prompts for the guest’s `admin` account and leave the terminal open. Ask Codex or Claude Code to open `http://127.0.0.1:3000/` with VoiceOver. Press Ctrl-C to stop forwarding and leave the VM running.
+
+If you already have host CLI 0.3.0 and guest worker 0.2.0, run `brew update` and `brew upgrade accesslint/tap/voiceover-vm` to add forwarding. You can keep the existing template and clone.
 
 ### Upgrade an existing local template
 
