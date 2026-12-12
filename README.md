@@ -40,7 +40,7 @@ brew install openai/tools/softnet openai/tools/tart
 brew install accesslint/tap/voiceover-vm
 ```
 
-Run `voiceover-vm` 0.5.0 or later in an interactive terminal. Setup creates a reusable template, installs the signed worker in the guest, enables Safari WebDriver and starts VoiceOver.
+Run `voiceover-vm` 0.5.2 or later in an interactive terminal. Setup creates a reusable template, installs the signed worker in the guest, enables Safari WebDriver and starts VoiceOver.
 
 ```sh
 voiceover-vm setup
