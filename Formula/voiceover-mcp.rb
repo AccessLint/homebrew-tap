@@ -3,9 +3,9 @@ require "cgi"
 class VoiceoverMcp < Formula
   desc "Run AccessLint VoiceOver MCP from a macOS desktop session"
   homepage "https://github.com/AccessLint/screenreaders"
-  url "https://github.com/AccessLint/screenreaders/releases/download/voiceover-mcp-v0.6.0/voiceover-mcp-0.6.0-darwin-arm64.tgz"
-  version "0.6.0"
-  sha256 "744ab91153e4f8d8502ccd7fb5517ec8e8bdf63189355511107fd0830ee8691c"
+  url "https://github.com/AccessLint/screenreaders/releases/download/voiceover-mcp-v0.7.0/voiceover-mcp-0.7.0-darwin-arm64.tgz"
+  version "0.7.0"
+  sha256 "76ac507329ff34e19331030a97e41a34c776d4e926e15eed3e0ff4a97bfa4b26"
   license "MIT"
 
   depends_on arch: :arm64
