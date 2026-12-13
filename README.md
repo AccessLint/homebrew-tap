@@ -74,7 +74,7 @@ Reconnect VoiceOver Lab or start a new local chat. Choose an HTTP or HTTPS page 
 
 > Open https://example.com/ with VoiceOver. Read the current item, move forward once, and report what VoiceOver says at each step. Close the session and confirm cleanup.
 
-The plugin runs `voiceover-vm mcp` to start or reuse the working VM over stdio. After verified cleanup, open a different page on the same connection or run `voiceover-vm stop` to shut down the working VM.
+With `voiceover-vm` 0.5.3 or later, the plugin lists tools on your Mac and starts or reuses the working VM when you open a session. After verified cleanup, open a different page on the same connection or run `voiceover-vm stop` to shut down the working VM.
 
 ### Test a development server on your Mac
 
@@ -85,6 +85,15 @@ voiceover-vm forward 3000
 ```
 
 The command starts or reuses the local VM. Complete any SSH prompts for the guest’s `admin` account and leave the terminal open. Ask VoiceOver Lab to open `http://127.0.0.1:3000/` with VoiceOver. Press Ctrl-C to stop forwarding and leave the VM running.
+
+### Upgrade the host CLI
+
+To get the startup fix in `voiceover-vm` 0.5.3, run these commands on your Mac and reconnect VoiceOver Lab. Homebrew installs Node.js if needed. You can keep your existing template and working VM.
+
+```sh
+brew update
+brew upgrade accesslint/tap/voiceover-vm
+```
 
 ### Upgrade an existing local template
 
