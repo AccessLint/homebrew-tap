@@ -8,6 +8,8 @@ class VoiceoverMcp < Formula
   sha256 "f4df319c0e8d5ea7528f53ebb66ff592c172fd67895b945c25d09cd64cc4ad2c"
   license "MIT"
 
+  deprecate! date: "2026-12-16", because: "is now bundled with Screen Reader Lab"
+
   depends_on arch: :arm64
   depends_on macos: :golden_gate
   depends_on "node@24"

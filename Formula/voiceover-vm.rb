@@ -6,6 +6,8 @@ class VoiceoverVm < Formula
   sha256 "6367856fdb68d0b12044a996e53e39be81adfd806507f4e4d250de133be4bdc0"
   license "MIT"
 
+  deprecate! date: "2026-12-16", because: "is now bundled with Screen Reader Lab"
+
   depends_on arch: :arm64
   depends_on "openai/tools/tart"
   depends_on "node"
